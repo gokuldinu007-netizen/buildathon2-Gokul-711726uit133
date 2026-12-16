@@ -10,50 +10,43 @@ Keep the 7-part structure, and replace the example parts with YOUR idea.
 """
 import streamlit as st
 
-# ---------- 1. Page setup ----------
-# TODO: your app's name and an emoji
-st.set_page_config(page_title="My Project", page_icon="🚀")
+st.title("🎓 Student Marks Calculator")
 
+st.write("Enter student details below")
 
-# ---------- 2. Memory (session_state) ----------
-# Everything your app must REMEMBER between clicks goes here.
-# (Remember: every click reruns this whole file from the top.)
-# TODO: add what your app needs, e.g. st.session_state.score = 0
-if "entries" not in st.session_state:
-    st.session_state.entries = []
+name = st.text_input("Student Name")
+roll = st.text_input("Register Number")
 
+st.subheader("Subject Marks")
 
-# ---------- 3. Sidebar (optional) ----------
-with st.sidebar:
-    st.header("About")
-    st.write("TODO: one line about your app, and your name")
+m1 = st.number_input("Tamil", min_value=0, max_value=100)
+m2 = st.number_input("English", min_value=0, max_value=100)
+m3 = st.number_input("Maths", min_value=0, max_value=100)
+m4 = st.number_input("Physics", min_value=0, max_value=100)
+m5 = st.number_input("Python", min_value=0, max_value=100)
 
+if st.button("Submit Marks"):
 
-# ---------- 4. Title ----------
-st.title("🚀 My Project")
-st.caption("TODO: say in one sentence what your app does")
+    marks = [m1, m2, m3, m4, m5]
 
+    total = sum(marks)
+    average = total / 5
 
-# ---------- 5. Inputs ----------
-# TODO: replace with your inputs (text_input, number_input, selectbox, slider...)
-text = st.text_input("Type something")
+    st.success("Marks Submitted Successfully!")
 
+    st.write("Student Name:", name)
+    st.write("Register Number:", roll)
+    st.write("Total Marks:", total)
+    st.write("Average:", round(average, 2))
 
-# ---------- 6. Action + logic ----------
-# TODO: replace with what should happen when the user clicks
-if st.button("Add"):
-    if text:
-        st.session_state.entries.append(text)
-        st.success(f"Added: {text}")
+    st.subheader("Mark Details")
+
+    st.table({
+        "Subject": ["Tamil", "English", "Maths", "Physics", "Python"],
+        "Marks": marks
+    })
+
+    if all(mark >= 35 for mark in marks):
+        st.success("Result: PASS")
     else:
-        st.warning("Please type something first.")
-
-
-# ---------- 7. Output ----------
-# TODO: show your results: st.write, st.metric, st.table, st.bar_chart...
-st.subheader("Your items")
-if st.session_state.entries:
-    for number, item in enumerate(st.session_state.entries, start=1):
-        st.write(f"{number}. {item}")
-else:
-    st.info("Nothing yet. Add something above!")
+        st.error("Result: FAIL")
